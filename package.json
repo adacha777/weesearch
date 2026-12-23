@@ -1,0 +1,49 @@
+{
+  "name": "weesearch",
+  "productName": "WeeSearch",
+  "version": "1.0.0",
+  "description": "A calm reader for research papers and articles: highlight, take notes, export to Obsidian.",
+  "author": "Rafa Akter",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "dompurify": "3.5.0",
+    "jszip": "3.10.1",
+    "mammoth": "1.6.0",
+    "pdfjs-dist": "6.2.108"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "io.github.rafaakter.weesearch",
+    "productName": "WeeSearch",
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "WeeSearch-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "WeeSearch-Portable-${version}.${ext}"
+    }
+  }
+}
