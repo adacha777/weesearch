@@ -4,7 +4,6 @@ A calm reader for research papers and articles. Open a PDF, a Word file or a web
 
 It runs as a normal Windows app. No account, no AI, no internet needed for reading. Everything is saved on your own PC.
 
-Made by Rafa Akter.
 
 ## Features
 
